@@ -3,14 +3,14 @@
 **Dein SoundTouch. Dein Sound.**  
 **© 2026 Klangraum by PaceLLM · Stefan Kümmel**
 
-Klangraum ist eine lokale Web-App für Bose SoundTouch: Internetradio, sechs Lieblingssender, gemeinsame Wiedergabesteuerung und eine farbige Musikwellen-Ansicht. Die Oberfläche läuft im Browser auf iPad, iPhone oder Computer; ein eigener Server übernimmt die Verbindung zu den Lautsprechern im Heimnetz.
+Klangraum ist eine lokale Web-App für Bose SoundTouch: Internetradio, sechs Lieblingssender, gemeinsame Wiedergabesteuerung und eine farbige Musikwellen-Ansicht. Die Oberfläche läuft im Browser auf iPad, iPhone oder Computer; ein eigener Server übernimmt die Verbindung zu den Lautsprechern im Heimnetz. Im eingerichteten Pilotbetrieb läuft dieser auf einer **WD My Cloud EX2 Ultra NAS**. Die originalen **Bose-Preset-Tasten 1–6** sind über eine separate lokale Preset-Bridge eingebunden.
 
 > **Öffentliche Projektvorstellung · Privater Quellcode · Testzugang nur nach Freigabe.**  
 > Dieses Repository enthält ausschließlich Beschreibung, Bilder und Anfrageformulare. Der Programmcode wird privat verwaltet und ist hier nicht enthalten. Wenn du Klangraum testen möchtest, [stelle eine Testanfrage](https://github.com/PaceLLM/klangraum-info/issues/new?template=testanfrage.yml). Eine Anfrage erteilt noch keine Nutzungserlaubnis.
 
 ![Klangraum – aktuelle Ansicht mit Mischpult-Schiebern und Gerät-hinzufügen-Kachel](docs/images/klangraum-aktuelle-ansicht.png)
 
-*Aktuelle Oberfläche mit horizontalen Mischpult-Schiebern, „Gerät hinzufügen“ unter „Deine Räume“ und der neuen Copyright-Fußzeile. Vorschau mit Beispieldaten.*
+*Direktaufnahme der laufenden NAS-Oberfläche vom 16. Dezember 2026 · angezeigte App-Version 2026.11.14.2. SoundTouch im Standby; horizontale Mischpult-Schieber, sechs Favoriten und „Gerät hinzufügen“ unter „Deine Räume“.*
 
 ## Einblicke in Klangraum
 
@@ -27,7 +27,7 @@ Klangraum ist eine lokale Web-App für Bose SoundTouch: Internetradio, sechs Lie
 </tr>
 </table>
 
-*Alle Aufnahmen zeigen die aktuelle Oberfläche mit Beispieldaten. Die Wellenaufnahme zeigt eine Animation, keinen Nachweis einer synchronen Audioanalyse; die Geräte- und Verbindungsangaben sind Vorschauwerte.*
+*Alle sechs Bilder wurden am 16. Dezember 2026 direkt von der NAS-Oberfläche aufgenommen. Die Wellenansicht zeigt die Animation im Standby, keine synchrone Audioanalyse. Senderinformationen entsprechen dem Aufnahmezeitpunkt. Für die Aufnahmen wurde keine Wiedergabe gestartet und kein Favorit geändert. Die Fernbedienungsansicht zeigt den verbundenen Ereigniskanal; während der Aufnahme wurde keine physische Taste gedrückt.*
 
 ## Was Klangraum kann
 
@@ -41,7 +41,7 @@ Klangraum ist eine lokale Web-App für Bose SoundTouch: Internetradio, sechs Lie
 - **Bluetooth / AirPlay:** Audioausgabe über die Systemauswahl des iPads oder iPhones hinzufügen; eine benannte Kachel merkt sich die Auswahlbezeichnung.
 - **Musikwellen:** animierter Kreis und große Bildschirmschoner-Ansicht; automatische Öffnung nach 15, 30 oder 60 Sekunden, Rückkehr durch Antippen.
 - **Titel und Interpret:** vorhandene Bose-, ICY- und laut.fm-Metadaten anzeigen; gespeicherte Sender werden im Hintergrund abgefragt.
-- **Originalfernbedienung:** grundlegende Bedienung direkt am Bose; echte Preset-Tasten sind über eine separat eingerichtete Preset-Bridge möglich.
+- **Originalfernbedienung:** Lautstärke, Wiedergabe und Ein/Aus direkt am Bose. Die echten Preset-Tasten **1–6 wurden am SoundTouch 20 eingerichtet und im Pilotbetrieb bestätigt**. Bei geprüfter Preset-Bridge werden Änderungen an App-Favoriten auf die entsprechende Bose-Taste geschrieben und zurückgelesen; Speichern startet keine Wiedergabe.
 - **Lokaler Betrieb:** kein Klangraum-Cloud-Konto; ein geeigneter dauerhaft eingeschalteter Server genügt.
 
 ## Funktioniert das mit allen Bose SoundTouch?
@@ -70,6 +70,27 @@ Die Nennung als Kandidat ist keine Zusage für Klangraum. Die Bose-Liste kompati
 | Optional | Originale Bose-Fernbedienung; Bluetooth-/AirPlay-Lautsprecher als Systemausgabe des Bediengeräts. |
 
 **NAS-Pilot:** WD My Cloud EX2 Ultra mit vorhandener Python-3-Laufzeit. Ein freigegebener Ordner allein startet keinen Server. Python, TLS, Dateirechte und Dauerbetrieb müssen auf der jeweiligen NAS geprüft werden. Ein automatischer Start nach NAS-Neustart gehört noch nicht zur geprüften Standardinstallation.
+
+## Betrieb auf der NAS – der Mac kann aus bleiben
+
+Die **WD My Cloud EX2 Ultra** übernimmt im Pilotbetrieb den Klangraum-Server und die separate Preset-Bridge. iPad, iPhone und Computer öffnen die Oberfläche im Browser im selben Heimnetz. Sind beide Dienste auf der NAS aktiv, wird der Mac als Server nicht mehr benötigt.
+
+Die NAS muss eingeschaltet und erreichbar bleiben. Für Radiostreams ist weiterhin Internet nötig. **Ein automatischer Start beider Dienste nach einem NAS-Neustart ist noch nicht als Standard geprüft.** Ein freigegebener Ordner allein reicht für den Betrieb nicht aus.
+
+## Originale Bose-Fernbedienung eingebunden
+
+Die Fernbedienung sendet weiterhin direkt an den SoundTouch. Die zusätzliche Bridge auf der NAS stellt die lokale Radioquelle für die nativen Favoriten bereit.
+
+| Bedienung | Verhalten im eingerichteten SoundTouch-20-Pilot |
+| --- | --- |
+| Zahlen **1–6** | Starten die entsprechend belegten Lieblingssender am Bose; alle sechs Tasten wurden bestätigt. |
+| Lauter / leiser | Regeln den Bose direkt; der App-Schieber wird nachgeführt. |
+| Play / Pause / Stopp, Ein / Aus | Steuern den Bose direkt; Ein/Aus bedeutet Standby am Lautsprecher. |
+| App-Favorit ändern | Bei geprüfter Bridge wird dieselbe Bose-Taste aktualisiert und zurückgelesen. |
+
+Die automatische Übernahme von App-Änderungen ist implementiert und wird in der aktuellen NAS-Oberfläche angezeigt. Ein erneuter physischer Test dieser Übernahme wurde bei der heutigen Bildaufnahme nicht durchgeführt. Die Einrichtung ist modell- und firmwareabhängig; andere SoundTouch-Modelle sind damit noch nicht freigegeben.
+
+Mehr zu Voraussetzungen, Bedienung und Testumfang: **[NAS und Fernbedienung](docs/NAS-UND-FERNBEDIENUNG.md)**.
 
 ## Testzugang bei Stefan anfragen
 

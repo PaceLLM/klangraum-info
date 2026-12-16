@@ -1,6 +1,6 @@
 # Modelle und Testumfang
 
-Stand: 12. November 2026. **Bisheriger Hardware-Pilot: ein Bose SoundTouch 20.** Ergebnisse sind nicht automatisch auf andere Serien oder Firmwarestände übertragbar.
+Dokumentation aktualisiert: 16. Dezember 2026. Die Hardware-Ergebnisse stammen aus dem bisherigen Pilotbetrieb; die neuen Bilder sind kein erneuter vollständiger Funktionstest. **Bisheriger Hardware-Pilot: ein Bose SoundTouch 20.** Ergebnisse sind nicht automatisch auf andere Serien oder Firmwarestände übertragbar.
 
 ## Nachweise auseinanderhalten
 
@@ -21,6 +21,8 @@ Ein HTTP-200-Ergebnis oder ein erfolgreiches Unit-Test-Ergebnis belegt keine hö
 | Bass | Verwendet | Unterstützung über Gerätefähigkeiten prüfen |
 | App-Radio und sechs Favoriten | Im Pilot verwendet | Quellen und Streamformat prüfen |
 | Originale Tasten 1–6 | Nach separater Bridge-Einrichtung bestätigt | Nicht zugesagt; gesonderte Freigabe |
+| App-Favoriten auf Bose-Tasten übernehmen | Implementiert; geprüfte Bridge und Rücklesen erforderlich. Kein erneuter physischer Test bei der Bildaufnahme | Gesondert zu prüfen |
+| NAS-Betrieb | WD My Cloud EX2 Ultra, Linux ARMv7, Python 3.9.2; Oberfläche am 16. Dezember erreichbar | Laufzeit, Rechte und TLS separat prüfen |
 | Multiroom | Anbindung vorhanden; kein umfassender Mehrgerätetest dokumentiert | Noch zu prüfen |
 | Browserausgabe iPad/iPhone | UI und lokaler Ausgabepfad vorhanden | Betriebssystem, Autoplay und tatsächliches Audioziel prüfen |
 | Bluetooth / AirPlay | Systemauswahl angebunden; Kachel ist keine Verbindungsprüfung | Realgerätetest erforderlich |
